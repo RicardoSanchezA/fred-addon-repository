@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.29.0
+
+- **Manually dark from FrED Home.** Each room's lighting row now has a
+  keyboard-accessible **Manually dark** checkbox. Enable it to turn the
+  room's managed lights and switches off and keep automatic lighting
+  suppressed until the override is cleared. Clearing returns the room to
+  normal occupancy and daylight rules.
+- The checkbox and existing manual-dark badge follow the same override as
+  Home Assistant's manual-dark switches and recognized remotes. Pending
+  commands disable the controls; failed commands keep the prior state and
+  show an error.
+
+No integration update is needed. Protocol 5 and configuration schema 8 are
+unchanged.
+
 ## 0.28.0
 
 - **Extra bodies nobody accounts for now go away.** If the people trackers
