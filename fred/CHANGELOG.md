@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.30.0
+
+- **Rooms nobody stays in.** A room can now be marked as pass-through, such
+  as a hallway or a pantry. After 15 minutes without motion there, FrED takes
+  nobody to be in it: the person stops being placed there and stops keeping
+  the lights on. The people count drops with them, unless a People-home count
+  set by hand is active. FrED Home's activity shows the removal with the room
+  and the reason.
+- Someone who stands still in a marked room for 15 minutes is no longer
+  placed there until they move.
+- Adding a missing dot now ends a running tracker-held wait, so an earlier
+  departure can no longer turn the house `away` after that person was added.
+
+**The rule does nothing until the integration marks the rooms.** That needs
+FrED integration 0.17.0. Update this add-on first, then the integration. In the
+other order the old engine drops the new setting and later refuses it as a
+revision conflict. Protocol 5 and configuration schema 8 are unchanged.
+
 ## 0.29.0
 
 - **Manually dark from FrED Home.** Each room's lighting row now has a
