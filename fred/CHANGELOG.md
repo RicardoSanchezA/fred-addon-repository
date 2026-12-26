@@ -1,5 +1,29 @@
 # Changelog
 
+## 0.31.0
+
+- **The people count you set now holds.** A count set in FrED Home or Home
+  Assistant is a minimum with no time limit. It used to expire after 4 hours,
+  and automatic resyncs or dot edits could wipe it. Evidence of another person
+  can still raise the count above it. FrED Home shows "Held at 2 until the
+  main door opens" under the count, with a button to stop holding.
+- **The main door ends the hold.** Once the door has opened and the home has
+  then been quiet for 15 minutes, the count goes back to the people FrED still
+  has placed. Phones do not decide it. If nobody is placed, the house turns
+  `away` when the main door is closed and no phone is home, and `unknown`
+  otherwise.
+- **Setting 0 is applied once and not held.** It removes everybody whose room
+  reports nothing.
+- **An occupied room no longer goes dark after an uncertain walk.** When FrED
+  moved a person out of the rooms it was choosing between, it kept the old
+  choice, so the room they were in could lose its light.
+
+A count set under 0.30.0 that is still active becomes a hold on update. Going
+back to 0.30.0 forgets the hold and keeps everything else. Protocol 5 and
+configuration schema 8 are unchanged. Integration 0.17.0 keeps working;
+0.17.1 makes Home Assistant's people number show FrED's count instead of the
+number that was set.
+
 ## 0.30.0
 
 - **Rooms nobody stays in.** A room can now be marked as pass-through, such
